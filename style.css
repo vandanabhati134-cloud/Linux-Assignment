@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f8eeee;color:#3a0d18;font-family:"Trebuchet MS",system-ui,sans-serif}
+header{padding:14px 20px;background:#722f37;color:#fff;font-size:1.3rem;font-weight:700}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr)}
+button{font:inherit;cursor:pointer;border:2px solid #722f37;background:#fff;color:#3a0d18}
+button:focus-visible{outline:3px solid #c9973f;outline-offset:2px}
+button.on{background:#722f37;color:#fff;font-weight:700}
+#list{overflow-y:auto;padding:0 22px 20px;background:#efdcdd}
+/* each box hangs from the one above by two strings */
+#list button{display:block;position:relative;width:100%;margin-top:30px;padding:12px;border-radius:10px;font-size:.85rem;transform-origin:50% -30px}
+#list button::before,#list button::after{content:"";position:absolute;bottom:100%;width:2px;height:30px;background:#722f37}
+#list button::before{left:22%}
+#list button::after{right:22%}
+#list button:hover{animation:swing .7s ease}
+@keyframes swing{25%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){#list button:hover{animation:none}}
+main{min-width:0;overflow-y:auto;padding:20px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
+#tabs button{padding:5px 10px;border-radius:20px;font-size:.8rem}
+h2{font-size:1.15rem}
+pre{margin:4px 0 18px;padding:14px;overflow:auto;border-radius:10px;font-family:Consolas,monospace}
+#cmd{background:#3a0d18;color:#fbe9ec}
+#out{background:#fff;border:2px solid #722f37}
+@media (max-width:700px){.wrap{grid-template-columns:130px minmax(0,1fr)}#list{padding:0 10px 16px}main{padding:12px}}
